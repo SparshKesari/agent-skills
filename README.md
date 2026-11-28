@@ -133,6 +133,17 @@ npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill
 
 Then ask: "Review my Playwright tests" or "This test fails one run in ten, find out why".
 
+## API Skills
+
+24 skills for API design, documentation, mocking, security, Postman and Newman live under [`api-skill/`](api-skill/). They sit one or two folders deeper than the rest, so add `--full-depth` when you install one:
+
+```bash
+npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill api-mock-helper --full-depth
+npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill postman-collection-generator --full-depth
+```
+
+The full list is in the [API skills README](api-skill/README.md).
+
 ## Rook: Skills for Testing AI Agents
 
 [Rook](https://github.com/LambdaTest/rook) is the TestMu AI terminal tool that tests AI agents you own: it reads the agent's codebase, generates scenarios, invokes the agent for real and grades the evidence. Its coding-agent skill teaches Claude Code, Codex and Gemini CLI to drive Rook headlessly. It ships with its own installer rather than through `agentskillsforall`:

@@ -6,6 +6,11 @@ import re
 import sys
 import json
 
+try:
+    import yaml  # PyYAML; enables the spec checks in validate_spec
+except ImportError:
+    yaml = None
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'api-skill', 'evals', 'shared', '.git', 'scripts', 'docs', '__pycache__'}
 MAX_SKILL_LINES = 500
@@ -68,6 +73,36 @@ def validate_frontmatter(skill_dir, content):
     return True
 
 
+def validate_spec(skill_dir, content):
+    """Agent Skills spec checks that need a real YAML parse (agentskills.io/specification)."""
+    if yaml is None:
+        return
+    m = re.match(r'---\n(.*?)\n---', content, re.DOTALL)
+    if not m:
+        return
+    try:
+        fm = yaml.safe_load(m.group(1))
+    except yaml.YAMLError as e:
+        errors.append(f"{skill_dir}: frontmatter is not valid YAML ({str(e).splitlines()[0]})")
+        return
+    if not isinstance(fm, dict):
+        errors.append(f"{skill_dir}: frontmatter is not a YAML mapping")
+        return
+    name = str(fm.get('name') or '')
+    if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name) or len(name) > 64:
+        errors.append(f"{skill_dir}: name '{name}' must be 1-64 lowercase letters, digits and single hyphens")
+    if name != os.path.basename(skill_dir):
+        errors.append(f"{skill_dir}: name '{name}' must match its folder name")
+    desc = fm.get('description')
+    if not isinstance(desc, str) or not desc.strip():
+        errors.append(f"{skill_dir}: description must be a non-empty string")
+    elif len(desc) > 1024:
+        errors.append(f"{skill_dir}: description is {len(desc)} characters (max 1024)")
+    meta = fm.get('metadata')
+    if meta is not None and (not isinstance(meta, dict) or not all(isinstance(v, str) for v in meta.values())):
+        errors.append(f"{skill_dir}: metadata values must all be strings (quote numbers and lists)")
+
+
 def validate_skill(skill_dir):
     """Validate a single skill directory."""
     global skills_found
@@ -90,6 +125,7 @@ def validate_skill(skill_dir):
 
     # Validate frontmatter
     validate_frontmatter(skill_dir, content)
+    validate_spec(skill_dir, content)
 
     # Check for reference directory
     ref_dir = os.path.join(skill_path, 'reference')
@@ -179,6 +215,9 @@ def main():
                 validate_skill(rel)
 
     validate_skills_index()
+
+    if yaml is None:
+        warnings.append("PyYAML not installed: spec checks skipped (pip install pyyaml)")
 
     # Print results
     print(f"\nSkills found: {skills_found}")

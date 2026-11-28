@@ -52,7 +52,11 @@ api-skill/
 
 1. **Browse** the `api-skill/` directory to find a skill relevant to your use case.
 2. **Read** the skill's `SKILL.md` file — it describes what the skill does, when to trigger it, and how to use it.
-3. **Download** the skill in your system as a zip or standalone.
+3. **Install** a single skill with the CLI. These skills are nested, so `--full-depth` is required:
+   ```bash
+   npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill api-mock-helper --full-depth
+   ```
+   Or download the skill folder as a zip.
 4. **Download** the installer file to install all the skills at once with a single command. More on this in the README.md file inside the `installer/` directory.
 5. **Reference** the skill in your agent's system prompt or configuration.
 
