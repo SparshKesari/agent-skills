@@ -1,10 +1,11 @@
 {
   "version": "1.0.0",
   "name": "agent-skills",
-  "description": "Production-grade Agent Skills for Test Automation — 88 skills, 15+ languages, cloud and local execution",
+  "description": "Production-grade Agent Skills for Test Automation — 91 skills, 15+ languages, cloud and local execution",
   "repository": "https://github.com/LambdaTest/agent-skills",
-  "total_skills": 88,
+  "total_skills": 91,
   "categories": [
+    "accessibility-testing",
     "api-testing",
     "bdd-testing",
     "cloud-testing",
@@ -528,7 +529,12 @@
       "files": {
         "skill_md": "hyperexecute-skill/SKILL.md",
         "reference": [
-          "hyperexecute-skill/reference/playbook.md"
+          "hyperexecute-skill/reference/ci-cd.md",
+          "hyperexecute-skill/reference/cli.md",
+          "hyperexecute-skill/reference/frameworks.md",
+          "hyperexecute-skill/reference/security.md",
+          "hyperexecute-skill/reference/troubleshooting.md",
+          "hyperexecute-skill/reference/yaml-patterns.md"
         ]
       }
     },
@@ -1202,36 +1208,6 @@
       }
     },
     {
-      "name": "test-framework-migration-skill",
-      "path": "test-framework-migration-skill",
-      "description": "Migrates and converts test automation scripts between Selenium, Playwright, Puppeteer, and Cypress. Use when the user asks to migrate, convert, or port tests from one framework to another; rewrite tests in a different framework; or switch from Selenium to Playwright, Playwright to Selenium, Puppeteer to Playwright, Cypress to Playwright, or vice versa. Triggers on: \"migrate\", \"convert\", \"port\", \"selenium to playwright\", \"playwright to selenium\", \"puppeteer to playwright\", \"cypress to playwright\", \"rewrite tests in\", \"switch from [framework] to [framework]\".",
-      "languages": [
-        "Java",
-        "Python",
-        "JavaScript",
-        "TypeScript",
-        "C#"
-      ],
-      "category": "e2e-testing",
-      "files": {
-        "skill_md": "test-framework-migration-skill/SKILL.md",
-        "reference": [
-          "test-framework-migration-skill/reference/cypress-to-playwright.md",
-          "test-framework-migration-skill/reference/cypress-to-selenium.md",
-          "test-framework-migration-skill/reference/overview.md",
-          "test-framework-migration-skill/reference/playbook.md",
-          "test-framework-migration-skill/reference/playwright-to-cypress.md",
-          "test-framework-migration-skill/reference/playwright-to-puppeteer.md",
-          "test-framework-migration-skill/reference/playwright-to-selenium.md",
-          "test-framework-migration-skill/reference/puppeteer-to-playwright.md",
-          "test-framework-migration-skill/reference/puppeteer-to-selenium.md",
-          "test-framework-migration-skill/reference/selenium-to-cypress.md",
-          "test-framework-migration-skill/reference/selenium-to-playwright.md",
-          "test-framework-migration-skill/reference/selenium-to-puppeteer.md"
-        ]
-      }
-    },
-    {
       "name": "browserstack-migration-skill",
       "path": "browserstack-migration-skill",
       "description": "Migrate test automation from BrowserStack to TestMu AI (formerly LambdaTest) in any language or framework. Covers Automate (Selenium), App Automate (Appium, Espresso, XCUITest), the BrowserStack SDK and browserstack.yml, browserstack-cypress-cli, Playwright and Puppeteer over cdp.browserstack.com, BrowserStack Local, Percy, Accessibility Testing, Test Observability. Use this whenever someone wants to move, switch, port, migrate or point tests from BrowserStack to TestMu AI or LambdaTest, asks what the TestMu or LT:Options equivalent is for a capability, config, CLI flag or API from BrowserStack, mentions bstack:options, browserstack.yml, browserstack.json, BrowserStack SDK, BrowserStack Local, browserstack_executor, Percy, hub.browserstack.com, or wants a migration plan, estimate, PR or checklist for a repo currently on BrowserStack, even without the word migrate.",
@@ -1605,6 +1581,98 @@
         "skill_md": "agent-testing-checks-skill/SKILL.md",
         "reference": [
           "agent-testing-checks-skill/reference/playbook.md"
+        ]
+      }
+    },
+    {
+      "name": "accessibility-skill",
+      "path": "accessibility-skill",
+      "description": "Adds automated accessibility (a11y) testing to test suites on TestMu AI cloud by enabling WCAG scans through driver capabilities. Framework-agnostic, works with Selenium, Playwright, and Cypress. Use when user mentions \"accessibility\", \"a11y\", \"WCAG\", \"accessibility scan\", \"accessibility testing\". Triggers on: \"accessibility testing\", \"a11y scan\", \"WCAG compliance\", \"accessibility audit LambdaTest\", \"is my page accessible\".",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Java"
+      ],
+      "category": "accessibility-testing",
+      "files": {
+        "skill_md": "accessibility-skill/SKILL.md",
+        "reference": [
+          "accessibility-skill/reference/playbook.md"
+        ]
+      }
+    },
+    {
+      "name": "kanecli-skill",
+      "path": "kanecli-skill",
+      "description": "End-to-end (E2E) tests, regression checks, and smoke tests with KaneCLI. Use after changing a web or mobile app to verify the feature works and test the flow, or for any task needing a real browser or mobile app: navigation, clicks, forms, UI checks, screenshots, deploy verification. Generate E2E tests from a PRD, spec, or description via the assurance commands (use-cases, acceptance criteria, scenarios, runnable _test.md tests); never hand-write Kane test cases. Run on desktop web (Chrome by default), Android and iOS: emulator/simulator locally on macOS Apple Silicon or via testrun run --remote, and real cloud devices (--target android|ios). Prove coverage with evidence packs and kane-cli cover; gate CI by judging a pack against a policy (kane-cli evidence verdict, --policy). Work in a shared Test Manager project (link a folder with --project). Parse NDJSON output, inspect logs, and mark known bugs (kane-cli bugs). Share the assurance store (.context/) via GitHub, S3, or a folder with kane-cli context sync.",
+      "languages": [],
+      "category": "e2e-testing",
+      "files": {
+        "skill_md": "kanecli-skill/SKILL.md",
+        "reference": [
+          "kanecli-skill/references/agent-config.md",
+          "kanecli-skill/references/agent-contract.md",
+          "kanecli-skill/references/assurance-parsing.md",
+          "kanecli-skill/references/assurance.md",
+          "kanecli-skill/references/bugs.md",
+          "kanecli-skill/references/cards.md",
+          "kanecli-skill/references/context-sync.md",
+          "kanecli-skill/references/debug.md",
+          "kanecli-skill/references/evidence.md",
+          "kanecli-skill/references/execution-controls.md",
+          "kanecli-skill/references/explore.md",
+          "kanecli-skill/references/fair-evaluation.md",
+          "kanecli-skill/references/first-run.md",
+          "kanecli-skill/references/live-strip.md",
+          "kanecli-skill/references/mobile.md",
+          "kanecli-skill/references/objectives-cookbook.md",
+          "kanecli-skill/references/parallel.md",
+          "kanecli-skill/references/parsing.md",
+          "kanecli-skill/references/policy.md",
+          "kanecli-skill/references/ready-check.md",
+          "kanecli-skill/references/setup-and-config.md",
+          "kanecli-skill/references/shared-projects.md",
+          "kanecli-skill/references/test-manager.md",
+          "kanecli-skill/references/testmd.md",
+          "kanecli-skill/references/testrun.md"
+        ]
+      }
+    },
+    {
+      "name": "reqnroll-skill",
+      "path": "reqnroll-skill",
+      "description": "Generates production-grade Reqnroll BDD automation scripts for web (Selenium 3/4) and mobile (Appium 2) testing in C#. Supports parallel NUnit execution locally and on TestMu AI cloud. Use when the user asks to write BDD tests, automate with Reqnroll, create .feature files, write Gherkin scenarios, write step definitions, migrate from SpecFlow, or test on browsers/Android/iOS. Triggers on: \"Reqnroll\", \"BDD\", \"Gherkin\", \".feature file\", \"step definition\", \"SpecFlow migration\", \"Selenium C#\", \"Appium C#\", \"TestMu\", \"LambdaTest\", \"NUnit BDD\", \"reqnroll.actions.json\".",
+      "languages": [
+        "C#"
+      ],
+      "category": "bdd-testing",
+      "files": {
+        "skill_md": "reqnroll-skill/SKILL.md",
+        "reference": [
+          "reqnroll-skill/reference/appium-patterns.md",
+          "reqnroll-skill/reference/cloud-integration.md",
+          "reqnroll-skill/reference/playbook.md",
+          "reqnroll-skill/reference/selenium-3-patterns.md",
+          "reqnroll-skill/reference/selenium-4-patterns.md"
+        ]
+      }
+    },
+    {
+      "name": "rook-skill",
+      "path": "rook-skill",
+      "description": "Use rook to test, evaluate, red-team or regression-check an AI agent the user owns, or to interpret saved Rook results. Does not apply to ordinary unit tests, browser automation or web UI checks without an AI agent under test.",
+      "languages": [],
+      "category": "e2e-testing",
+      "files": {
+        "skill_md": "rook-skill/SKILL.md",
+        "reference": [
+          "rook-skill/references/ci.md",
+          "rook-skill/references/headless-contract.md",
+          "rook-skill/references/mcp.md",
+          "rook-skill/references/profiles.md",
+          "rook-skill/references/scenarios.md",
+          "rook-skill/references/troubleshooting.md",
+          "rook-skill/references/verdicts.md"
         ]
       }
     }

@@ -60,6 +60,12 @@ npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill
 npx agentskillsforall list https://github.com/LambdaTest/agent-skills.git
 ```
 
+Already using the [`skills`](https://github.com/vercel-labs/skills) CLI? The same skills install with it:
+
+```bash
+npx skills add LambdaTest/agent-skills --skill playwright-skill
+```
+
 Then ask your AI assistant naturally:
 
 ```

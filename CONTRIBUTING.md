@@ -20,16 +20,16 @@ Thank you for your interest in contributing to the TestMu Skills repository! Thi
    description: >
      Clear description of what the skill does and when to use it.
      Include trigger keywords in quotes.
-   languages:
-     - JavaScript
-     - TypeScript
-   category: e2e-testing
    license: MIT
    metadata:
      author: TestMu AI
      version: "1.0"
+     languages: "JavaScript, TypeScript"
+     category: "e2e-testing"
    ---
    ```
+
+   Only `name`, `description`, `license`, `compatibility`, `allowed-tools` and `metadata` are allowed at the top level ([Agent Skills specification](https://agentskills.io/specification)). `languages` and `category` go under `metadata` as strings; Cursor and Codex reject skills with other top-level keys.
 
 3. **Keep SKILL.md under 500 lines** — move detailed content to `reference/playbook.md`.
 

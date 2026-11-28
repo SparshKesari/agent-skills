@@ -8,17 +8,12 @@ description: >
   "mobile testing", "real device", "app automation". Triggers on: "Appium",
   "mobile test", "Android test", "iOS test", "real device", "app automation",
   "UiAutomator", "XCUITest driver", "TestMu", "LambdaTest".
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - Ruby
-  - C#
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, Ruby, C#"
+  category: "mobile-testing"
 ---
 
 # Appium Automation Skill

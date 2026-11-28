@@ -11,10 +11,12 @@ SKIP_DIRS = {'api-skill', 'evals', 'shared', '.git', 'scripts', 'docs', '__pycac
 MAX_SKILL_LINES = 500
 
 VALID_CATEGORIES = {
-    'accessibility', 'api-design', 'api-testing', 'bdd-testing', 'cloud-testing',
+    'accessibility', 'accessibility-testing', 'api-design', 'api-testing', 'bdd-testing', 'cloud-testing',
     'devops', 'e2e-testing', 'mobile-testing', 'performance-testing',
     'security-testing', 'unit-testing', 'visual-testing',
 }
+
+SPEC_TOP_LEVEL_KEYS = {'name', 'description', 'license', 'compatibility', 'allowed-tools', 'metadata'}
 
 errors = []
 warnings = []
@@ -40,14 +42,18 @@ def validate_frontmatter(skill_dir, content):
         errors.append(f"{skill_dir}: Missing 'name' in frontmatter")
     if not re.search(r'^description:', fm, re.MULTILINE):
         errors.append(f"{skill_dir}: Missing 'description' in frontmatter")
-    if not re.search(r'^languages:', fm, re.MULTILINE):
-        warnings.append(f"{skill_dir}: Missing 'languages' in frontmatter")
-    if not re.search(r'^category:', fm, re.MULTILINE):
-        warnings.append(f"{skill_dir}: Missing 'category' in frontmatter")
-    else:
-        cat = re.search(r'^category:\s*(.+)', fm, re.MULTILINE)
-        if cat and cat.group(1).strip() not in VALID_CATEGORIES:
-            warnings.append(f"{skill_dir}: Unknown category '{cat.group(1).strip()}'")
+    # Agent Skills spec (agentskills.io/specification): only these keys may sit
+    # at the top level. languages and category live under metadata, as strings.
+    for key in re.findall(r'^([A-Za-z_-]+):', fm, re.MULTILINE):
+        if key not in SPEC_TOP_LEVEL_KEYS:
+            errors.append(f"{skill_dir}: '{key}' is not a spec top-level key; move it under metadata")
+    if not re.search(r'^[ \t]+languages:', fm, re.MULTILINE):
+        warnings.append(f"{skill_dir}: Missing 'languages' under metadata")
+    cat = re.search(r'^[ \t]+category:\s*(.+)', fm, re.MULTILINE)
+    if not cat:
+        warnings.append(f"{skill_dir}: Missing 'category' under metadata")
+    elif cat.group(1).strip().strip('"\'') not in VALID_CATEGORIES:
+        warnings.append(f"{skill_dir}: Unknown category '{cat.group(1).strip().strip(chr(34) + chr(39))}'")
 
     if not re.search(r'^license:', fm, re.MULTILINE):
         warnings.append(f"{skill_dir}: Missing 'license' in frontmatter (e.g. license: MIT)")
@@ -99,8 +105,8 @@ def validate_skill(skill_dir):
         warnings.append(f"{skill_dir}: SKILL.md doesn't reference playbook.md")
 
     # Optional: E2E skills that support cloud should have cloud-integration or shared link
-    cat_match = re.search(r'^category:\s*(\S+)', content[:2000], re.MULTILINE)
-    category = cat_match.group(1).strip() if cat_match else ''
+    cat_match = re.search(r'^[ \t]+category:\s*(\S+)', content[:3000], re.MULTILINE)
+    category = cat_match.group(1).strip().strip('"\'') if cat_match else ''
     if category == 'e2e-testing':
         has_cloud_ref = os.path.exists(os.path.join(ref_dir, 'cloud-integration.md')) if os.path.isdir(ref_dir) else False
         has_shared_link = 'testmu-cloud-reference' in content or 'shared/testmu-cloud-reference' in content

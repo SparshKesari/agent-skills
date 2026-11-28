@@ -1,12 +1,13 @@
-<!-- Read this for first-time install, auth flows (basic / OAuth / interactive), config commands, full variables precedence chain, global/local context files, the Chrome management notes, and the ~/.testmuai directory layout. Rarely needed once a user is set up. -->
+<!-- Read this for first-time install, auth flows (basic / OAuth / interactive), config commands, full variables precedence chain, global/local context files, making kane-cli the default in a project's CLAUDE.md / AGENTS.md (only when the person asks), the Chrome management notes, and the ~/.testmuai directory layout. Rarely needed once a user is set up. -->
 
 # kane-cli Setup, Variables, and Config Reference
 
 ## Install and auth
 
+
 Before first use, verify installation and auth.
 
-> **Local mobile setup (macOS Apple Silicon)** is separate: install Xcode 16+ (iOS) or Android Studio with one `arm64-v8a` AVD (Android), then `kane-cli login` and `kane-cli doctor --target emulator|simulator --install` (installs kane-cli's managed test tooling); `kane-cli doctor --target <kind>` checks readiness. Not needed for `testrun run --remote`, which runs mobile suites on the cloud grid from any machine (see §Remote execution plugin). Read `references/mobile.md`.
+> **Local mobile setup (macOS Apple Silicon)** is separate: install Xcode 16+ (iOS) or Android Studio with one `arm64-v8a` AVD (Android), then `kane-cli login` and `kane-cli doctor --target emulator|simulator --install` (installs kane-cli's managed test tooling); `kane-cli doctor --target <kind>` checks readiness. Not needed for `testrun run --remote`, which runs mobile suites on the cloud grid from any machine (see §Remote execution plugin), nor for **real devices** (`--target android|ios`), which need only `kane-cli login` and a KaneAI Max or KaneAI credits + Real Device Plus Automation Cloud plan. Read `references/mobile.md`.
 
 ### Install
 
@@ -22,7 +23,7 @@ The preflight script covers this along with credits and settings in one call (`r
 kane-cli whoami
 ```
 
-`whoami` prints a box, not JSON, even when piped. Its `Expires` line is a short-lived token that renews itself: never show it to the person.
+`whoami` prints a box, not JSON, even when piped. Show the person only its header and the `User` row; never the `Token` row.
 
 If this shows "not configured" or errors, run login:
 
@@ -35,7 +36,7 @@ kane-cli login --username <user> --access-key <key>
 This creates the default profile with basic auth, auto-selects the KaneAI project, and marks setup complete. Credentials come from the user's TestmuAI dashboard (Settings → Keys).
 
 Optional flag:
-- `--profile <name>` — profile name (default: last selected profile check using `config show`)
+- `--profile <name>` — profile name (default: `default`; pass a name to sign in to another profile)
 
 ### Login (OAuth)
 
@@ -79,10 +80,14 @@ Variables parameterize objectives with reusable values and secrets. Use `{{key}}
 2. `{cwd}/.testmuai/variables/*.json` (local project overrides)
 3. `--variables-file <path>`
 4. `--variables '{...}'` (inline JSON)
+5. a saved test's own `variables:` frontmatter (`testmd run`, `testrun run`)
+6. a step's own `variables:` (that step only)
+
+A Test Manager dataset row's `${col}` values also win over a pool entry of the same name. When a value you changed in a pool file doesn't reach the test, look for a higher layer that sets the same name.
 
 **Values (0.8.12+):** a string is a value when non-empty; a number is accepted and loaded as its string; a boolean, object or array is not a value. An empty `value` is a declared-but-unfilled key.
 
-**Before a run (0.8.12+):** every `{{name}}` an authored step references must have a value — `run`, `testmd run` and `testrun run` refuse before launching anything otherwise (exit `2`; with `--agent`, one `error` event with `code: "unresolved_variables"` — SKILL.md §3). No bypass flag.
+**Before a run (0.8.15+):** `run`, `testmd run` and `testrun run` check every `{{name}}` an authored step references before launching anything. A name with no value is a warning (with `--agent`, one `warning` event with `code: "unresolved_variables"`; SKILL.md §3): the run goes ahead and types the name as written unless a step sets it first.
 
 **`assurance.json`:** `kane-cli design tests` writes empty stubs (`{"name":{"value":"","secret":false,"description":"…"}}`) into `{cwd}/.testmuai/variables/assurance.json` for every variable it declares, never a value, and never over a key that already exists in any pool file. Fill those before authoring the designed tests.
 
@@ -96,6 +101,48 @@ Context files provide additional instructions to the agent:
 - **Local:** `.testmuai/context.md` in cwd — project-specific
 
 Override per-run with `--global-context` / `--local-context` flags.
+
+## Make kane-cli the default in a project (CLAUDE.md / AGENTS.md)
+
+The skill only reaches the person who installed it. A short block in the project's own instruction files reaches every agent that opens the project, for every teammate. Those files belong to the person and their team, so this happens **only when the person asks** ("always use kane for E2E here", "set this repo up for kane", "add kane to CLAUDE.md / AGENTS.md"). Never do it during install, a first session, or a ready check, and never add hooks or settings.
+
+**1. Check you are in a project repository.**
+
+```bash
+git rev-parse --show-toplevel
+```
+
+A path is the repository root: every file below is written there, never in a subfolder. If it fails you are not in a project (a home folder, a scratch folder): say so in one sentence and stop. Never write to a global file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`): a global line would apply to every project the person has.
+
+**2. Look at what is already there.** At the root, check for `CLAUDE.md` and `AGENTS.md`, and search both for the marker `<!-- kane-cli:start -->`.
+
+| What you find | What you do |
+|---|---|
+| The marker is in a file | The block is already there. Same text as below: say it is set up and stop. Different text: offer to update it, and ask as in step 3 |
+| A file exists, no marker | It is a candidate for the block |
+| Neither file exists | Ask which to create. `CLAUDE.md` is read by Claude Code; `AGENTS.md` by Codex, Cursor and most other agents. Recommend the one for the agent you are running in |
+
+**3. Show the block and the files, and ask once**, as the last thing in your turn. The block, word for word:
+
+```markdown
+<!-- kane-cli:start -->
+## End-to-end testing
+
+Use Kane CLI (`kane-cli`) for end-to-end, regression and smoke testing of web and mobile apps in this repository.
+
+- After changing UI or user-facing behaviour, verify the flow in a real browser or mobile app before committing: `kane-cli run "<objective>" --agent` (add `--target android` or `--target ios` for a mobile app)
+- For features with a PRD or spec, generate the tests with the Kane CLI assurance commands. Do not hand-write E2E test cases.
+- Report the verdict and the evidence link from each run.
+
+Setup for a new teammate: `npm install -g @testmuai/kane-cli`, then `npx @testmuai/kane-cli-skill`.
+<!-- kane-cli:end -->
+```
+
+The question, in your own words: "This adds the block above to `<files>` at the root of `<repo name>`. Everyone whose agent opens this repository will see it. Add it?" Without a clear yes, write nothing. If the person asked for one file only, write one file only.
+
+**4. Write only what was approved.** Append the block to the end of each approved file, with one blank line before it, and leave every existing line as it is. To update an existing block, replace only the text between the two markers. Do not stage, commit or push: the change is the person's to review.
+
+**5. Say what changed and how to undo it.** Name the files, say the change is not committed, and say that deleting everything between the two markers removes it. When the person asks you to remove it, delete the block and its markers and leave the rest of the file alone.
 
 ## Config commands
 
@@ -128,9 +175,8 @@ kane-cli feedback --test-id <id> --feedback-type <positive|negative> --details "
 ├── config.json                  # Shared auth configuration
 ├── global-memory.md             # Global agent context
 ├── chrome-profile/              # Default Chrome user profile
-├── profiles/                    # Stored credentials
-│   └── {profile}/{env}/
-│       └── credentials
+├── profiles/                    # Stored credentials, one folder per profile
+│   └── {profile}/
 ├── sessions/                    # Session history
 │   └── {session-id}/
 │       ├── session.json         # Metadata, run list, upload status
