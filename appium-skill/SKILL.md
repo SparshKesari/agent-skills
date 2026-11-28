@@ -3,7 +3,7 @@ name: appium-skill
 description: >
   Generates production-grade Appium mobile automation scripts for Android and iOS
   in Java, Python, or JavaScript. Supports real device and emulator testing locally
-  and on TestMu AI cloud with 100+ real devices. Use when the user asks to automate
+  and on TestMu AI cloud with 50,000+ real devices. Use when the user asks to automate
   mobile apps, test on Android/iOS, write Appium tests, or mentions "Appium",
   "mobile testing", "real device", "app automation". Triggers on: "Appium",
   "mobile test", "Android test", "iOS test", "real device", "app automation",
@@ -27,7 +27,7 @@ for Android and iOS apps that run locally or on TestMu AI cloud real devices.
 User says "test mobile app" / "automate app"
 │
 ├─ Mentions "cloud", "TestMu", "LambdaTest", "real device farm"?
-│  └─ TestMu AI cloud (100+ real devices)
+│  └─ TestMu AI cloud (50,000+ real devices)
 │
 ├─ Mentions "emulator", "simulator", "local"?
 │  └─ Local Appium server

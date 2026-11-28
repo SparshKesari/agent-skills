@@ -16,32 +16,32 @@ Whether you're building a coding assistant, a data pipeline agent, or a multi-st
 
 ```
 api-skill/
-├── ai-based-api/                # AI-augmented API design, LLM tool definitions, agentic workflows
+├── api-ai-augmented/            # AI-augmented API design, LLM tool definitions, agentic workflows
 ├── api-analyzer/                # Validate and debug API requests
-├── api-compliance/              # GDPR, PCI-DSS, HIPAA, SOC2 compliance patterns
+├── api-compliance-checker/      # GDPR, PCI-DSS, HIPAA, SOC2 compliance patterns
 ├── api-designer/                # REST API endpoint design and specification
 ├── api-documentation/           # Generate professional API documentation
 ├── api-health-monitoring/       # Health checks, SLA definitions, observability
-├── api-inference-from-files/    # Infer API endpoints from project file structures
-├── api-integration-helper/      # Webhooks, event-driven architectures, API chaining
-├── api-mocking/                 # Mock servers, sandbox environments, API stubs
-├── api-ratelimit-helper/        # Rate limiting, throttling, and retry strategies
+├── api-inferrer-from-files/     # Infer API endpoints from project file structures
+├── api-integration/             # Webhooks, event-driven architectures, API chaining
+├── api-mock-helper/             # Mock servers, sandbox environments, API stubs
+├── api-rate-limiting-helper/    # Rate limiting, throttling, and retry strategies
 ├── api-sdk-generator/           # Generate client SDKs and API wrapper libraries
-├── api-security-patterns/       # OAuth, JWT, RBAC, and API security patterns
+├── api-security-auth-pattern/   # OAuth, JWT, RBAC, and API security patterns
 ├── api-to-testcase-generator/   # Generate test cases from API definitions
 ├── api-versioning-helper/       # API versioning strategies and migration guides
-├── graphql-grpc-helper/         # GraphQL schemas and gRPC protobuf definitions
+├── api-graphql-grpc/            # GraphQL schemas and gRPC protobuf definitions
 ├── newman/
-│   ├── newman-cicd-helper/      # Newman CI/CD pipeline configurations
+│   ├── newman-cicd-integration/ # Newman CI/CD pipeline configurations
 │   ├── newman-report-analyzer/  # Analyze Newman test run results
 │   └── newman-script-helper/    # Generate Newman CLI commands
 ├── openapi-spec-generator/      # Generate OpenAPI 3.x and Swagger 2.0 specs
-├── popular-api-fetcher/         # Real-world API examples from well-known platforms
+├── api-fetcher-specific-domains/ # Real-world API examples from well-known platforms
 ├── postman/
 │   ├── postman-collection-generator/  # Generate Postman Collection v2.1 JSON
 │   ├── postman-openapi-converter/     # Convert OpenAPI specs to Postman collections
-│   ├── postman-testcase-generator/    # Write Postman test scripts
-│   └── postman-to-newman/             # Automate Postman collections with Newman
+│   ├── postman-test-script-generator/ # Write Postman test scripts
+│   └── postman-newman-automation/     # Automate Postman collections with Newman
 ├── installer/                   # Install a complete bundle at once
 └── README.md
 ```

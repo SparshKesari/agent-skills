@@ -18,7 +18,7 @@
   "skills": [
     {
       "name": "api-ai-augmented",
-      "path": "api-skill/ai-based-api",
+      "path": "api-skill/api-ai-augmented",
       "description": "Designs AI-powered API features, LLM tool/function definitions, MCP server tool schemas, natural language to API conversion, and agentic API workflows. Use whenever the user asks about \"AI calling my API\", \"function calling schema\", \"tool definition for LLM\", \"MCP tools\", \"natural language API\", \"AI agent\", \"let Claude use my API\", \"OpenAI function calling\", \"Anthropic tool use\", \"API agent workflow\", or \"convert user intent to API calls\". Triggers on: \"tool schema\", \"function spec\", \"agentic API\", \"LLM plugin\", \"AI integration\", \"RAG with my API\", or \"chatbot that calls my API\".",
       "languages": [
         "JavaScript",
@@ -27,7 +27,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/ai-based-api/SKILL.md",
+        "skill_md": "api-skill/api-ai-augmented/SKILL.md",
         "reference": []
       }
     },
@@ -50,7 +50,7 @@
     },
     {
       "name": "api-compliance-checker",
-      "path": "api-skill/api-compliance",
+      "path": "api-skill/api-compliance-checker",
       "description": "Designs GDPR-compliant API patterns, PCI-DSS field handling, SOC2 audit log schemas, HIPAA data endpoints, and regulatory compliance checklists for any API. Use whenever the user asks about GDPR, data privacy, \"right to be forgotten\", data retention APIs, PCI compliance for payments, HIPAA for health data, SOC2 audit logs, \"compliance for my API\", \"data subject requests\", \"consent management API\", \"sensitive data handling\", or any regulatory requirement. Triggers on: CCPA, LGPD, ISO 27001, data residency, field masking, PII handling, audit trails, or \"data export endpoint\".",
       "languages": [
         "JavaScript",
@@ -61,7 +61,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-compliance/SKILL.md",
+        "skill_md": "api-skill/api-compliance-checker/SKILL.md",
         "reference": []
       }
     },
@@ -101,7 +101,7 @@
     },
     {
       "name": "api-fetcher-specific-domains",
-      "path": "api-skill/popular-api-fetcher",
+      "path": "api-skill/api-fetcher-specific-domains",
       "description": "Provides real-world API endpoint examples and specifications from well-known platforms and domain-specific systems. Use whenever the user asks about APIs for a specific well-known service, wants to integrate with a named platform, or asks \"what does the Stripe API look like\", \"how does the GitHub API work\", \"Twilio API endpoints\", \"Slack API\", \"hotel booking API like Booking.com\", \"payment gateway API\", \"shipping API\", or any domain where industry-standard patterns exist. Triggers on: \"Stripe API\", \"GitHub API\", \"Twilio API\", \"Slack API\", \"real-world API\", \"platform API\", \"domain API examples\".",
       "languages": [
         "JavaScript",
@@ -111,13 +111,13 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/popular-api-fetcher/SKILL.md",
+        "skill_md": "api-skill/api-fetcher-specific-domains/SKILL.md",
         "reference": []
       }
     },
     {
       "name": "api-graphql-grpc",
-      "path": "api-skill/graphql-grpc-helper",
+      "path": "api-skill/api-graphql-grpc",
       "description": "Designs GraphQL schemas, resolvers, query/mutation/subscription patterns, and protobuf definitions for gRPC services. Use whenever the user asks about GraphQL, \"design a GraphQL schema\", \"write mutations for\", \"GraphQL subscriptions\", \"DataLoader pattern\", \"gRPC service\", \"protobuf definition\", \"proto file\", \"service definition\", or \"when should I use GraphQL vs REST vs gRPC\". Triggers on any mention of: schema definition language, SDL, resolvers, N+1 problem, federation, stitching, proto3, streaming RPC, unary RPC, or gRPC-gateway.",
       "languages": [
         "JavaScript",
@@ -128,7 +128,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/graphql-grpc-helper/SKILL.md",
+        "skill_md": "api-skill/api-graphql-grpc/SKILL.md",
         "reference": []
       }
     },
@@ -150,7 +150,7 @@
     },
     {
       "name": "api-inferrer-from-files",
-      "path": "api-skill/api-inference-from-files",
+      "path": "api-skill/api-inferrer-from-files",
       "description": "Infer and list REST API endpoints from file names or project directory structures. Use this skill whenever a user shares a list of file names, a folder/project structure, or mentions phrases like \"what APIs can I build\", \"infer endpoints from files\", \"generate API list\", \"what routes does this project have\", \"API endpoints from structure\", or pastes a tree/ls output and wants endpoint suggestions. Trigger even if the user only pastes raw file names without asking explicitly — if there are route/controller/model/service file names present, this skill applies. Triggers on: \"infer API\", \"endpoints from files\", \"project structure\", \"route discovery\".",
       "languages": [
         "JavaScript",
@@ -161,13 +161,13 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-inference-from-files/SKILL.md",
+        "skill_md": "api-skill/api-inferrer-from-files/SKILL.md",
         "reference": []
       }
     },
     {
       "name": "api-integration",
-      "path": "api-skill/api-integration-helper",
+      "path": "api-skill/api-integration",
       "description": "Designs event-driven architectures, webhook systems, API chaining flows, ETL pipelines, and integration patterns between services. Use whenever the user asks about webhooks, event streaming, API composition, connecting two or more APIs, building pipelines, Pub/Sub, Kafka topics, ETL from API to DB, choreography vs orchestration, \"how do I connect A and B\", \"trigger X when Y happens\", \"pass data from one API to another\", or any integration pattern question. Also triggers on: Zapier-style automation, API gateway routing, service mesh, outbox pattern, CQRS, saga pattern, or event sourcing.",
       "languages": [
         "JavaScript",
@@ -177,13 +177,13 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-integration-helper/SKILL.md",
+        "skill_md": "api-skill/api-integration/SKILL.md",
         "reference": []
       }
     },
     {
       "name": "api-mock-helper",
-      "path": "api-skill/api-mocking",
+      "path": "api-skill/api-mock-helper",
       "description": "Produces mock server definitions, sandbox environment specs, API stub configurations, and fixture data for any API. Use whenever the user asks about mocking an API, creating a sandbox, \"fake server\", WireMock stubs, Prism mocks, MSW (Mock Service Worker), \"test fixtures\", \"stub the API\", \"mock this endpoint\", \"generate test data\", or \"create a sandbox environment for my API\". Triggers on: \"mock server\", \"API sandbox\", \"stub responses\", \"fixture data\", \"test doubles\", \"contract-based mocking\", \"record and replay\", or \"local API simulation\".",
       "languages": [
         "JavaScript",
@@ -193,13 +193,13 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-mocking/SKILL.md",
+        "skill_md": "api-skill/api-mock-helper/SKILL.md",
         "reference": []
       }
     },
     {
       "name": "api-rate-limiting-helper",
-      "path": "api-skill/api-ratelimit-helper",
+      "path": "api-skill/api-rate-limiting-helper",
       "description": "Designs rate limiting strategies, quota systems, throttling policies, retry logic, and backoff patterns for APIs. Use whenever the user asks about rate limiting, throttling, quotas, \"too many requests\", 429 responses, \"how do I limit my API\", \"retry strategy\", \"exponential backoff\", \"burst vs sustained rate\", \"per-user limits\", tiered API plans, or concurrency limits. Also triggers on: token bucket, leaky bucket, sliding window, \"API plan limits\", \"free vs paid tier\", or \"circuit breaker\".",
       "languages": [
         "JavaScript",
@@ -209,7 +209,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-ratelimit-helper/SKILL.md",
+        "skill_md": "api-skill/api-rate-limiting-helper/SKILL.md",
         "reference": []
       }
     },
@@ -234,7 +234,7 @@
     },
     {
       "name": "api-security-auth-pattern",
-      "path": "api-skill/api-security-patterns",
+      "path": "api-skill/api-security-auth-pattern",
       "description": "Designs and documents authentication, authorization, and security patterns for any API. Use whenever the user asks about OAuth 2.0, JWT, API keys, RBAC, ABAC, rate limiting for security, CORS, HTTPS enforcement, input validation, OWASP API security, token refresh flows, multi-tenancy isolation, or any question starting with \"how do I secure my API\", \"what auth should I use\", \"implement OAuth for\", \"design permissions for\", or \"API security checklist\". Triggers on any mention of: JWT, OAuth, API key, bearer token, HMAC, mTLS, SAML, SSO, RBAC, scopes, claims, or \"unauthorized\".",
       "languages": [
         "JavaScript",
@@ -245,7 +245,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/api-security-patterns/SKILL.md",
+        "skill_md": "api-skill/api-security-auth-pattern/SKILL.md",
         "reference": []
       }
     },
@@ -289,7 +289,7 @@
     {
       "name": "appium-skill",
       "path": "appium-skill",
-      "description": "Generates production-grade Appium mobile automation scripts for Android and iOS in Java, Python, or JavaScript. Supports real device and emulator testing locally and on TestMu AI cloud with 100+ real devices. Use when the user asks to automate mobile apps, test on Android/iOS, write Appium tests, or mentions \"Appium\", \"mobile testing\", \"real device\", \"app automation\". Triggers on: \"Appium\", \"mobile test\", \"Android test\", \"iOS test\", \"real device\", \"app automation\", \"UiAutomator\", \"XCUITest driver\", \"TestMu\", \"LambdaTest\".",
+      "description": "Generates production-grade Appium mobile automation scripts for Android and iOS in Java, Python, or JavaScript. Supports real device and emulator testing locally and on TestMu AI cloud with 50,000+ real devices. Use when the user asks to automate mobile apps, test on Android/iOS, write Appium tests, or mentions \"Appium\", \"mobile testing\", \"real device\", \"app automation\". Triggers on: \"Appium\", \"mobile test\", \"Android test\", \"iOS test\", \"real device\", \"app automation\", \"UiAutomator\", \"XCUITest driver\", \"TestMu\", \"LambdaTest\".",
       "languages": [
         "Java",
         "Python",
@@ -690,7 +690,7 @@
     },
     {
       "name": "newman-cicd-integration",
-      "path": "api-skill/newman/newman-cicd-helper",
+      "path": "api-skill/newman/newman-cicd-integration",
       "description": "Generate ready-to-use CI/CD pipeline configurations that install and run Newman for automated API testing. Use this skill whenever the user wants to run Newman in a CI pipeline, integrate Postman collections into automated builds, set up API tests in GitHub Actions, GitLab CI, Jenkins, Azure DevOps, CircleCI, or Bitbucket Pipelines, publish JUnit/HTML test results, fail builds on test failure, or run Newman as part of a deployment workflow. Triggers on: \"Newman in CI\", \"run Postman tests in pipeline\", \"Newman GitHub Actions\", \"Newman Jenkins\", \"Newman GitLab\", \"Newman Azure DevOps\", \"automate API tests\", \"CI/CD Newman\", \"pipeline for Postman\", \"run Newman on every push\".",
       "languages": [
         "JavaScript",
@@ -698,7 +698,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/newman/newman-cicd-helper/SKILL.md",
+        "skill_md": "api-skill/newman/newman-cicd-integration/SKILL.md",
         "reference": []
       }
     },
@@ -838,7 +838,7 @@
     },
     {
       "name": "postman-newman-automation",
-      "path": "api-skill/postman/postman-to-newman",
+      "path": "api-skill/postman/postman-newman-automation",
       "description": "Generate Newman CLI commands, configuration files, Jenkins pipeline scripts, and shell automation for running Postman collections in CI/CD or local environments. Use this skill whenever the user wants to run Postman collections from the command line, automate API tests, integrate Postman with Jenkins, write a Jenkinsfile for API testing, generate Newman HTML/JUnit reports, or uses phrases like \"run collection via CLI\", \"automate Postman\", \"Newman command\", \"Jenkins pipeline for API tests\", \"CI for Postman\", or \"schedule collection runs\". Triggers on: \"Newman CLI\", \"automate Postman\", \"Postman CI/CD\", \"Jenkinsfile for API tests\", \"run collection\".",
       "languages": [
         "JavaScript",
@@ -846,7 +846,7 @@
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/postman/postman-to-newman/SKILL.md",
+        "skill_md": "api-skill/postman/postman-newman-automation/SKILL.md",
         "reference": []
       }
     },
@@ -866,14 +866,14 @@
     },
     {
       "name": "postman-test-script-generator",
-      "path": "api-skill/postman/postman-testcase-generator",
+      "path": "api-skill/postman/postman-test-script-generator",
       "description": "Write Postman test scripts (JavaScript) for pre-request logic and post-response assertions, and embed them directly into a Postman collection. Use this skill whenever the user wants to add tests to Postman requests, asks about \"pm.test\", \"pm.expect\", \"Postman assertions\", \"test scripts\", \"chaining requests\", \"dynamic variables\", \"pre-request scripts\", or \"validating API responses in Postman\". Also triggers for: \"write tests for my collection\", \"add assertions to these endpoints\", \"chain the auth token to the next request\". Triggers on: \"pm.test\", \"pm.expect\", \"Postman test\", \"Postman assertions\", \"pre-request script\".",
       "languages": [
         "JavaScript"
       ],
       "category": "api-testing",
       "files": {
-        "skill_md": "api-skill/postman/postman-testcase-generator/SKILL.md",
+        "skill_md": "api-skill/postman/postman-test-script-generator/SKILL.md",
         "reference": []
       }
     },
