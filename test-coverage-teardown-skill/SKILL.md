@@ -1,27 +1,27 @@
 ---
 name: test-coverage-teardown-skill
 description: >
-  Run a Test Coverage Teardown of a web app with Kane Exploration and show what
-  Kane recorded: the screens and flows it mapped, the flows that are broken, and
-  its findings (console errors, flow breaks, accessibility issues) by severity,
-  with a link to the evidence in Test Manager. The agent only starts the
-  exploration through Kane CLI and relays Kane's results; it adds no findings of
-  its own. Use when the user gives a URL and asks for a test coverage teardown,
-  a QA audit, "what's broken on this site", "audit my app", "explore this app",
-  or wants to see what Kane Exploration finds on a site.
+  Run a Test Coverage Teardown of a web app with Kane Exploration and hand the
+  user Kane's own report in Test Manager: the map of screens and flows, the
+  findings and their evidence. The agent only starts a read-only exploration
+  through Kane CLI, reports when it is done with Kane's counts, and gives the
+  Test Manager link. It writes no report and adds no findings of its own. Use
+  when the user gives a URL and asks for a test coverage teardown, a QA audit,
+  "what's broken on this site", "audit my app", "explore this app", or wants to
+  see what Kane Exploration finds on a site.
 license: MIT
 metadata:
   author: TestMu AI
-  version: "2.0"
+  version: "2.1"
   languages: Any
   category: e2e-testing
 ---
 
 # Test Coverage Teardown
 
-Give this skill one URL. Kane Exploration walks the app in the cloud in read-only mode, and you show the user what it recorded: screens, flows, and findings. The evidence behind each finding stays in Test Manager, where the user goes for more.
+Give this skill one URL. Kane Exploration walks the app in the cloud in read-only mode and records its map and findings in Test Manager. When it finishes, you give the user the link to that report. The report is Kane's, in Test Manager; you do not write one.
 
-**You are the operator, not the auditor.** Kane Exploration finds everything. You start it, wait, and relay its results exactly as recorded. You do not pick flows, write checks, judge findings, read the site's source, or add findings of your own. The report comes from a script that sorts and groups Kane's data by fixed rules; show its output unchanged.
+**You are the operator, not the auditor.** You start the exploration, wait, and hand over Kane's link and Kane's counts. You do not pick flows, write checks, list or summarise findings, read the site's source, or add anything of your own.
 
 ## Tell the user what is doing the work
 
@@ -46,7 +46,6 @@ Do these without asking. Stop and tell the user if one fails.
 
 - `kane-cli --version` is 0.10.14 or later. If Kane CLI is missing or older, ask before running `npm install -g @testmuai/kane-cli@latest`.
 - `kane-cli whoami` shows a signed-in user. If not, ask the user to run `kane-cli login --oauth` in their own terminal (it opens the browser), or `kane-cli login --username <user> --access-key <key>` on a machine with no browser, and wait. A free TestMu AI account works: https://www.testmuai.com/register/
-- `node --version` is 18 or later (the report script needs it).
 - The site loads: `curl -sIL -m 20 <url>`. If it does not, say it is unreachable from this machine and stop.
 
 Every credential stays out of the chat. If the user pastes a password or access key into the chat, do not repeat it or write it to a file; tell them to change it and to use their terminal instead.
@@ -55,9 +54,9 @@ Every credential stays out of the chat. If the user pastes a password or access 
 
 1. **Read-only, always, on a site that is not the user's.** Pass `--policy read_only` on every run. Never use `mutating` on an external site, whatever the user says.
 2. **One exploration, small.** `--max-leases 25` and `--max-parallel 1`.
-3. **Kane's results are the results.** Do not add, remove, reword, re-rank or explain away findings. If you have something to say that Kane did not record, put it after the report under the heading "Agent note", in one or two lines.
+3. **Kane's report is the report.** Do not write your own report, tables or summary of findings. Give Kane's counts and the Test Manager link, nothing more. If you must add something Kane did not record, put it last under the heading "Agent note", in one or two lines.
 4. **Do not investigate.** No reading the site's source, no calling its APIs, no extra runs to chase a cause.
-5. **Do not run `kane-cli explore view` yourself.** It does not exit. The report script starts and stops it for you.
+5. **Do not run `kane-cli explore view` yourself.** It does not exit. Tell the user they can run it in their own terminal to see the map locally.
 
 ## Step 1: Start the exploration
 
@@ -96,24 +95,26 @@ kane-cli explore sessions <exploration id> --agent
 
 Tell the user once when it starts running and once when it ends. A stop for `budget_leases` is the normal end of a capped run. If the session failed, give Kane's own remark and stop.
 
-## Step 3: Show what Kane recorded
+## Step 3: Hand over Kane's report
 
-Run the report script from this skill's folder:
+When the run has ended, read its final numbers:
 
 ```bash
-node <this skill's folder>/scripts/kane-teardown-report.mjs \
-  --exploration-id <exploration id> --url <url> --job-link <HyperExecute job link>
+kane-cli explore sessions <exploration id> --run <run id> --agent
 ```
 
-It reads the map through Kane's local viewer, stops the viewer, exits, prints the report and saves it as `test-coverage-teardown-<host>-<date>.md`. The report has: a summary, a findings table (Kane's high and medium findings, grouped by rule), the flows Kane mapped with their status, the screens it mapped, what read-only mode held back, the Test Manager links, and the tools.
+Then send one short message with only these, each on its own line:
 
-**Show the script's output as it is.** Do not rewrite it. `reference/example-report.md` shows what it looks like.
+- Kane's counts as that command reports them (findings and credits used, and screens and flows if it gives them).
+- **The Test Manager report:** `https://test-manager.lambdatest.com/projects/<project id>` (open the Exploration tab). This is where the map, every finding and its evidence are.
+- **A share link, if Kane gives one.** If the output of `explore run` or `explore sessions` carries a share link for the exploration, give it and say how long it is valid, as Kane states it. Never build a share link yourself and never guess its validity. If there is none, say the user can share the report from Test Manager.
+- The HyperExecute job link.
 
-If the script cannot read the map, do not build a report by hand. Give the counts from `kane-cli explore sessions <exploration id> --run <run id> --agent` (screens, flows, findings, credits) and the Test Manager link, and say the details are in the Exploration tab.
+Do not list, group, rank or describe the findings. The user reads them in Test Manager.
 
 Close with one line in this shape:
 
-> Kane Exploration mapped <S> screens and <F> flows and recorded <N> findings. Cost: <X> credits. See every finding with its evidence in Test Manager: https://test-manager.lambdatest.com/projects/<project id> (Exploration tab)
+> Kane Exploration recorded <N> findings on <host>. Cost: <X> credits. Open the full report in Test Manager: https://test-manager.lambdatest.com/projects/<project id> (Exploration tab)
 
 ## Step 4: One follow-up question
 
@@ -128,9 +129,9 @@ Ask once. Do not turn this into a series of questions.
 
 ## What to say about limits
 
-Say these with the report, every time:
+Say these with the link, every time, in one short list:
 
-- The exploration was read-only. Controls and screens that need a write were not explored, and the report lists them.
+- The exploration was read-only. Controls and screens that need a write were not explored.
 - It ran with a small budget (25 leases), so it is a first pass, not the whole app.
 - Pages behind a login were not covered unless the user set one up.
 - A finding seen once may not happen every time; a second run re-checks it.

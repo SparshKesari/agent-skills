@@ -125,7 +125,7 @@ These skills do not generate a project. They teach the agent how to review and h
 | `selenium-patterns-skill` | Explicit waits, locator priority, driver lifecycle, page objects and the common WebDriver exceptions |
 | `flaky-test-fixes-skill` | Reproduce, classify, fix and prove for intermittent failures, with the fixes that only hide the problem |
 | `agent-testing-checks-skill` | What to cover when testing an AI agent, how to assert on non-deterministic output, and how to run it with Rook |
-| `test-coverage-teardown-skill` | Run a read-only Kane Exploration of a web app and show what Kane recorded: screens and flows mapped, broken flows, and findings by severity, with the evidence in Test Manager. A copy-paste version is in its `prompt.md` |
+| `test-coverage-teardown-skill` | Run a read-only Kane Exploration of a web app and hand over Kane's report in Test Manager: the map of screens and flows, the findings and their evidence. A copy-paste version is in its `prompt.md` |
 
 ```bash
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill flaky-test-fixes-skill

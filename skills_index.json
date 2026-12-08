@@ -1587,7 +1587,7 @@
     {
       "name": "test-coverage-teardown-skill",
       "path": "test-coverage-teardown-skill",
-      "description": "Run a Test Coverage Teardown of a web app with Kane Exploration and show what Kane recorded: the screens and flows it mapped, the flows that are broken, and its findings (console errors, flow breaks, accessibility issues) by severity, with a link to the evidence in Test Manager. The agent only starts the exploration through Kane CLI and relays Kane's results; it adds no findings of its own. Use when the user gives a URL and asks for a test coverage teardown, a QA audit, \"what's broken on this site\", \"audit my app\", \"explore this app\", or wants to see what Kane Exploration finds on a site.",
+      "description": "Run a Test Coverage Teardown of a web app with Kane Exploration and hand the user Kane's own report in Test Manager: the map of screens and flows, the findings and their evidence. The agent only starts a read-only exploration through Kane CLI, reports when it is done with Kane's counts, and gives the Test Manager link. It writes no report and adds no findings of its own. Use when the user gives a URL and asks for a test coverage teardown, a QA audit, \"what's broken on this site\", \"audit my app\", \"explore this app\", or wants to see what Kane Exploration finds on a site.",
       "languages": [
         "Any"
       ],
@@ -1595,8 +1595,7 @@
       "files": {
         "skill_md": "test-coverage-teardown-skill/SKILL.md",
         "reference": [
-          "test-coverage-teardown-skill/reference/follow-ups.md",
-          "test-coverage-teardown-skill/reference/example-report.md"
+          "test-coverage-teardown-skill/reference/follow-ups.md"
         ]
       }
     },

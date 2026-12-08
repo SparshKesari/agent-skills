@@ -17,7 +17,7 @@ Tell the user before starting: it runs in the background, took about 20 minutes 
 
 A later run goes back to each earlier finding and marks it reproduced or not reproduced. Findings that come and go are the flaky ones.
 
-Start another run of the same exploration with the same flags as Step 1 (`--policy read_only --max-leases 25 --max-parallel 1`), as the Kane CLI skill's `references/explore.md` describes for running an exploration again. Wait as in Step 2, then run the report script again and show its output. Point out nothing yourself; the report shows what changed.
+Start another run of the same exploration with the same flags as Step 1 (`--policy read_only --max-leases 25 --max-parallel 1`), as the Kane CLI skill's `references/explore.md` describes for running an exploration again. Wait as in Step 2, then hand over the link again as in Step 3. Point out nothing yourself; Test Manager shows which findings reproduced.
 
 ## 3. Go deeper on the user's own app
 
@@ -32,7 +32,7 @@ Only when the user said the site is theirs.
 
 ### Controls that read-only mode held back
 
-If the report's "What read-only mode held back" section lists screens or controls the user wants covered, and the app is a test or staging environment they own, they can allow writes. This changes data in the app, so confirm in plain words first: "This run can create, change and delete data in <host>. Is that a test environment, and do you want to go ahead?" Only on a clear yes, run with `--policy mutating` and a `--deny "<control>"` for anything it must never press (delete account, pay, sign out). Never do this on a production app or a site that is not theirs.
+If Test Manager shows screens or controls that read-only mode held back and the user wants them covered, and the app is a test or staging environment they own, they can allow writes. This changes data in the app, so confirm in plain words first: "This run can create, change and delete data in <host>. Is that a test environment, and do you want to go ahead?" Only on a clear yes, run with `--policy mutating` and a `--deny "<control>"` for anything it must never press (delete account, pay, sign out). Never do this on a production app or a site that is not theirs.
 
 ## 4. Stop here
 
