@@ -3,7 +3,7 @@
   "name": "agent-skills",
   "description": "Production-grade Agent Skills for Test Automation — 91 skills, 15+ languages, cloud and local execution",
   "repository": "https://github.com/LambdaTest/agent-skills",
-  "total_skills": 91,
+  "total_skills": 92,
   "categories": [
     "accessibility-testing",
     "api-testing",
@@ -1581,6 +1581,22 @@
         "skill_md": "agent-testing-checks-skill/SKILL.md",
         "reference": [
           "agent-testing-checks-skill/reference/playbook.md"
+        ]
+      }
+    },
+    {
+      "name": "test-coverage-teardown-skill",
+      "path": "test-coverage-teardown-skill",
+      "description": "Run a Test Coverage Teardown of a web app with Kane Exploration and show what Kane recorded: the screens and flows it mapped, the flows that are broken, and its findings (console errors, flow breaks, accessibility issues) by severity, with a link to the evidence in Test Manager. The agent only starts the exploration through Kane CLI and relays Kane's results; it adds no findings of its own. Use when the user gives a URL and asks for a test coverage teardown, a QA audit, \"what's broken on this site\", \"audit my app\", \"explore this app\", or wants to see what Kane Exploration finds on a site.",
+      "languages": [
+        "Any"
+      ],
+      "category": "e2e-testing",
+      "files": {
+        "skill_md": "test-coverage-teardown-skill/SKILL.md",
+        "reference": [
+          "test-coverage-teardown-skill/reference/follow-ups.md",
+          "test-coverage-teardown-skill/reference/example-report.md"
         ]
       }
     },
